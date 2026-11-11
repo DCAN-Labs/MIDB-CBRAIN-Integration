@@ -4,7 +4,7 @@
     "author": "The Poldrack lab (original MRIQC), Alex Pastor Bernier (enhancements)",
     "tool-version": "24.2.0",
     "schema-version": "0.5",
-    "command-line": "true [DERIVATIVES_PREFIX]; mriqc [SUBJECT_DIR] [MRIQC_OUTPUT_DIR] participant [BIDS_FILTER_FILE] --no-sub --n_cpus 1 -w work/[SUBJECT_DIR].mriqc_work [SESSION_ID] [RUN_ID] [TASK_ID] [MODALITIES] [VERBOSE_REPORTS] [DRY_RUN] [MEM_GB] [FLOAT32] [FD_THRESH]",
+    "command-line": "true [DERIVATIVES_PREFIX]; mriqc [SUBJECT_DIR] [MRIQC_OUTPUT_DIR] participant [BIDS_FILTER_FILE] --no-sub --n_cpus 1 -w work/[SUBJECT_DIR].mriqc_work [SESSION_ID] [RUN_ID] [TASK_ID] [MODALITIES] [VERBOSE_REPORTS] [DRY_RUN] [MEM_GB] [FLOAT32] [FD_THRESH] [OMP_NTHREADS] [RANDOM_SEED]",
     "inputs": [
         {
             "description": "Subject folder for BIDS (folders name should be sub-XXXXX).",
@@ -124,6 +124,24 @@
             "value-key": "[FD_THRESH]"
         },
         {
+            "command-line-flag": "--omp-nthreads",
+            "id": "omp_nthreads",
+            "name": "Number of threads",
+            "description": "Maximum number of threads that multi-threaded processes executed by MRIQC (e.g., ANTs registration) can use.",
+            "optional": true,
+            "type": "Number",
+            "value-key": "[OMP_NTHREADS]"
+        },
+        {
+            "command-line-flag": "--random-seed",
+            "id": "random_seed",
+            "name": "ANTs registration RNG seed",
+            "description": "Seed the random numbers of ANTs registration and of MRIQC. Note: Atropos runs with its constant seed.",
+            "optional": true,
+            "type": "Number",
+            "value-key": "[RANDOM_SEED]"
+        },
+        {
             "default-value": "derivatives/",
             "id": "derivatives_prefix",
             "name": "derivatives_prefix",
@@ -148,6 +166,8 @@
                 "verbose_reports",
                 "fd_thresh",
                 "float32",
+                "omp_nthreads",
+                "random_seed",
                 "mem_gb",
                 "dry_run",
                 "modalities",
