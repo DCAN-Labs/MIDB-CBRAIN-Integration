@@ -77,7 +77,7 @@
     "container-image": {
         "type": "singularity",
         "index": "docker://",
-        "image": "dcanumn/hbcd_gabi_pipeline:1.0.0-rc1"
+        "image": "dcanumn/hbcd_gabi_pipeline:1.0.0"
     },
     "custom": {
         "cbrain:readonly-input-files": true,
